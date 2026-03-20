@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP Top 10 2025: What Every Developer Must Know – NexaSoft Blog</title>
+  <meta name="description" content="The updated OWASP list brings new threats to the forefront. We walk through each vulnerability with real code examples and how to fix them." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .blog-post { max-width: 820px; margin: 0 auto; }
+    .blog-post-hero { padding: 140px 0 60px; text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(123,47,247,0.15) 0%, transparent 70%); }
+    .blog-post-meta { display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap; margin: 1.5rem 0; font-size: 0.9rem; color: var(--text-muted); }
+    .blog-post-meta .blog-tag { color: var(--accent); font-weight: 600; }
+    .post-body { padding: 60px 0 80px; }
+    .post-body h2 { font-size: 1.6rem; margin: 2.5rem 0 1rem; color: var(--text); }
+    .post-body h3 { font-size: 1.2rem; margin: 2rem 0 0.75rem; color: var(--text); }
+    .post-body p { margin-bottom: 1.25rem; line-height: 1.8; }
+    .post-body ul, .post-body ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+    .post-body li { color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.7; }
+    .post-body strong { color: var(--text); }
+    .vuln-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem; margin: 2rem 0; position: relative; overflow: hidden; }
+    .vuln-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad); }
+    .vuln-number { display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%; background: var(--grad);
+      color: #fff; font-weight: 800; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .vuln-title { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .severity { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+    .severity.critical { background: rgba(255,77,109,0.15); color: #ff4d6d; border: 1px solid rgba(255,77,109,0.3); }
+    .severity.high { background: rgba(255,165,0,0.15); color: #ffa500; border: 1px solid rgba(255,165,0,0.3); }
+    .severity.medium { background: rgba(0,198,255,0.1); color: var(--accent); border: 1px solid rgba(0,198,255,0.2); }
+    pre { background: #0a0f1e; border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.25rem 1.5rem; overflow-x: auto; margin: 1rem 0 1.5rem; font-size: 0.88rem; line-height: 1.6; }
+    code { font-family: 'Courier New', monospace; color: #00ff88; }
+    pre code { color: #e2e8f0; }
+    .code-bad code { color: #ff4d6d; }
+    .code-good code { color: #00ff88; }
+    .code-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border-radius: 6px 6px 0 0; display: inline-block; margin-bottom: -1px; }
+    .code-label.bad { background: rgba(255,77,109,0.2); color: #ff4d6d; }
+    .code-label.good { background: rgba(0,255,136,0.15); color: #00ff88; }
+    .tip-box { background: rgba(0,198,255,0.06); border: 1px solid rgba(0,198,255,0.2);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tip-box strong { color: var(--accent); }
+    .toc { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem 2rem; margin-bottom: 3rem; }
+    .toc h4 { margin-bottom: 1rem; color: var(--text); }
+    .toc ol { padding-left: 1.25rem; }
+    .toc li { margin-bottom: 0.4rem; }
+    .toc a { color: var(--accent); font-size: 0.9rem; transition: opacity 0.2s; }
+    .toc a:hover { opacity: 0.75; }
+    .author-box { display: flex; gap: 1.25rem; align-items: center; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-top: 3rem; }
+    .author-box .author-avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--grad);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 700;
+      color: #fff; flex-shrink: 0; }
+    .share-bar { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .share-bar span { font-size: 0.9rem; color: var(--text-muted); }
+    .share-btn { padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
+      cursor: pointer; transition: all 0.3s; }
+    .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .related-posts { margin-top: 4rem; }
+    .related-posts h3 { margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="site-header"></div>
+
+<!-- HERO -->
+<div class="blog-post-hero">
+  <div class="container blog-post">
+    <div class="blog-post-meta">
+      <span class="blog-tag">🔐 Security</span>
+      <span>February 14, 2026</span>
+      <span>6 min read</span>
+      <span>By Ritik Yadav</span>
+    </div>
+    <h1>OWASP Top 10 2025: <span class="gradient-text">What Every Developer Must Know</span></h1>
+    <p style="font-size:1.1rem; max-width:680px; margin:1.25rem auto 0;">
+      The updated OWASP list brings new threats to the forefront. We walk through each vulnerability with real code examples and exactly how to fix them in your stack.
+    </p>
+  </div>
+</div>
+
+<!-- POST BODY -->
+<div class="post-body">
+  <div class="container blog-post">
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+      <h4>📋 Table of Contents</h4>
+      <ol>
+        <li><a href="#a01">A01 – Broken Access Control</a></li>
+        <li><a href="#a02">A02 – Cryptographic Failures</a></li>
+        <li><a href="#a03">A03 – Injection</a></li>
+        <li><a href="#a04">A04 – Insecure Design</a></li>
+        <li><a href="#a05">A05 – Security Misconfiguration</a></li>
+        <li><a href="#a06">A06 – Vulnerable & Outdated Components</a></li>
+        <li><a href="#a07">A07 – Identification & Authentication Failures</a></li>
+        <li><a href="#a08">A08 – Software & Data Integrity Failures</a></li>
+        <li><a href="#a09">A09 – Security Logging & Monitoring Failures</a></li>
+        <li><a href="#a10">A10 – Server-Side Request Forgery (SSRF)</a></li>
+      </ol>
+    </div>
+
+    <p>The Open Web Application Security Project (OWASP) Top 10 is the de facto standard for web application security. The 2025 edition reflects the evolving threat landscape — with AI-assisted attacks, supply chain vulnerabilities, and cloud misconfigurations now firmly in the spotlight.</p>
+    <p>This isn't a theoretical overview. Every item below includes a real attack scenario, vulnerable code, and a concrete fix you can apply today.</p>
+
+    <!-- A01 -->
+    <div class="vuln-card" id="a01">
+      <div class="vuln-number">1</div>
+      <div class="vuln-title">A01 – Broken Access Control</div>
+      <span class="severity critical">Critical</span>
+      <p>The #1 vulnerability for the third year running. Broken access control happens when users can act outside their intended permissions — accessing other users' data, admin panels, or restricted APIs.</p>
+      <h3>Attack Scenario</h3>
+      <p>An attacker changes the <code>userId</code> parameter in an API request to access another user's account data.</p>
+      <div class="code-label bad">❌ Vulnerable</div>
+      <pre class="code-bad"><code>// No ownership check — any authenticated user can access any order
+app.get('/api/orders/:orderId', authenticate, async (req, res) => {
+  const order = await Order.findById(req.params.orderId);
+  res.json(order); // Returns order regardless of who owns it
+});</code></pre>
+      <div class="code-label good">✅ Fixed</div>
+      <pre class="code-good"><code>app.get('/api/orders/:orderId', authenticate, async (req, res) => {
+  const order = await Order.findOne({
+    _id: req.params.orderId,
+    userId: req.user.id  // Enforce ownership
+  });
+  if (!order) return res.status(403).json({ error: 'Access denied' });
+  res.json(order);
+});</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Always enforce object-level authorization. Never trust client-supplied IDs without verifying ownership. Use deny-by-default policies and audit access control logic in every endpoint.</div>
+    </div>
+
+    <!-- A02 -->
+    <div class="vuln-card" id="a02">
+      <div class="vuln-number">2</div>
+      <div class="vuln-title">A02 – Cryptographic Failures</div>
+      <span class="severity critical">Critical</span>
+      <p>Formerly "Sensitive Data Exposure," this covers failures in cryptography that expose sensitive data — passwords stored in plain text, weak hashing algorithms, unencrypted data in transit, and hardcoded secrets.</p>
+      <h3>Attack Scenario</h3>
+      <p>A database breach exposes MD5-hashed passwords. Attackers crack them in minutes using rainbow tables.</p>
+      <div class="code-label bad">❌ Vulnerable</div>
+      <pre class="code-bad"><code>const crypto = require('crypto');
+// MD5 is cryptographically broken — never use for passwords
+const hash = crypto.createHash('md5').update(password).digest('hex');</code></pre>
+      <div class="code-label good">✅ Fixed</div>
+      <pre class="code-good"><code>const bcrypt = require('bcrypt');
+// bcrypt with cost factor 12 — slow by design, resistant to brute force
+const hash = await bcrypt.hash(password, 12);
+
+// Verify
+const isValid = await bcrypt.compare(inputPassword, storedHash);</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Use bcrypt, Argon2, or scrypt for passwords. Enforce HTTPS everywhere. Never store secrets in code — use environment variables or a secrets manager. Encrypt sensitive data at rest.</div>
+    </div>
+
+    <!-- A03 -->
+    <div class="vuln-card" id="a03">
+      <div class="vuln-number">3</div>
+      <div class="vuln-title">A03 – Injection</div>
+      <span class="severity critical">Critical</span>
+      <p>SQL injection, NoSQL injection, OS command injection, and LDAP injection all fall here. Injection flaws occur when untrusted data is sent to an interpreter as part of a command or query.</p>
+      <h3>Attack Scenario</h3>
+      <p>Input <code>' OR '1'='1</code> in a login form bypasses authentication entirely.</p>
+      <div class="code-label bad">❌ Vulnerable</div>
+      <pre class="code-bad"><code>// String concatenation — classic SQL injection vector
+const query = `SELECT * FROM users WHERE email='${email}' AND password='${password}'`;
+db.query(query);</code></pre>
+      <div class="code-label good">✅ Fixed</div>
+      <pre class="code-good"><code>// Parameterized query — user input never interpreted as SQL
+const query = 'SELECT * FROM users WHERE email = $1 AND password = $2';
+db.query(query, [email, hashedPassword]);</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Always use parameterized queries or prepared statements. Use an ORM with proper escaping. Validate and sanitize all inputs. Apply least-privilege database accounts.</div>
+    </div>
+
+    <!-- A04 -->
+    <div class="vuln-card" id="a04">
+      <div class="vuln-number">4</div>
+      <div class="vuln-title">A04 – Insecure Design</div>
+      <span class="severity high">High</span>
+      <p>New in the 2021 list and still prominent in 2025. Insecure design refers to missing or ineffective security controls at the architecture level — not implementation bugs, but fundamental design flaws.</p>
+      <h3>Common Examples</h3>
+      <ul>
+        <li>Password reset flows that rely on security questions</li>
+        <li>No rate limiting on authentication endpoints</li>
+        <li>Storing sensitive data that doesn't need to be stored</li>
+        <li>Business logic that can be abused (e.g., negative quantities in cart)</li>
+      </ul>
+      <div class="code-label good">✅ Rate Limiting Example</div>
+      <pre class="code-good"><code>const rateLimit = require('express-rate-limit');
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 5,                    // 5 attempts per window
+  message: 'Too many login attempts. Try again in 15 minutes.',
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.post('/api/auth/login', loginLimiter, loginHandler);</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Threat model during design. Use security design patterns. Limit resource consumption. Implement rate limiting, CAPTCHA, and account lockout on sensitive flows.</div>
+    </div>
+
+    <!-- A05 -->
+    <div class="vuln-card" id="a05">
+      <div class="vuln-number">5</div>
+      <div class="vuln-title">A05 – Security Misconfiguration</div>
+      <span class="severity high">High</span>
+      <p>The most common issue in practice. Default credentials, verbose error messages, open cloud storage buckets, unnecessary features enabled, missing security headers — all fall here.</p>
+      <div class="code-label bad">❌ Vulnerable</div>
+      <pre class="code-bad"><code>// Exposing stack traces in production
+app.use((err, req, res, next) => {
+  res.status(500).json({ error: err.stack }); // Leaks internals!
+});</code></pre>
+      <div class="code-label good">✅ Fixed</div>
+      <pre class="code-good"><code>const helmet = require('helmet');
+app.use(helmet()); // Sets secure HTTP headers automatically
+
+// Generic error response in production
+app.use((err, req, res, next) => {
+  console.error(err); // Log internally
+  res.status(500).json({ error: 'Something went wrong' });
+});</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Use <code>helmet</code> for HTTP headers. Disable directory listing. Remove default accounts. Set proper CORS policies. Regularly audit cloud storage permissions.</div>
+    </div>
+
+    <!-- A06 -->
+    <div class="vuln-card" id="a06">
+      <div class="vuln-number">6</div>
+      <div class="vuln-title">A06 – Vulnerable & Outdated Components</div>
+      <span class="severity high">High</span>
+      <p>Using libraries, frameworks, or other software components with known vulnerabilities. The 2021 Log4Shell vulnerability (CVSS 10.0) is the most famous recent example — affecting millions of Java applications.</p>
+      <div class="code-label good">✅ Audit Commands</div>
+      <pre class="code-good"><code># Check for known vulnerabilities in npm packages
+npm audit
+
+# Auto-fix non-breaking vulnerabilities
+npm audit fix
+
+# Check with Snyk for deeper analysis
+npx snyk test
+
+# Python equivalent
+pip-audit</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Run <code>npm audit</code> in CI/CD. Subscribe to CVE feeds for your stack. Remove unused dependencies. Use Dependabot or Renovate for automated updates.</div>
+    </div>
+
+    <!-- A07 -->
+    <div class="vuln-card" id="a07">
+      <div class="vuln-number">7</div>
+      <div class="vuln-title">A07 – Identification & Authentication Failures</div>
+      <span class="severity high">High</span>
+      <p>Weak passwords, missing MFA, insecure session management, credential stuffing vulnerabilities, and JWT implementation errors all live here.</p>
+      <div class="code-label bad">❌ Vulnerable JWT</div>
+      <pre class="code-bad"><code>// Accepting 'none' algorithm — attacker can forge tokens!
+const decoded = jwt.verify(token, secret, { algorithms: ['HS256', 'none'] });</code></pre>
+      <div class="code-label good">✅ Secure JWT</div>
+      <pre class="code-good"><code>// Explicitly whitelist algorithm, set expiry
+const token = jwt.sign(
+  { userId: user.id, role: user.role },
+  process.env.JWT_SECRET,
+  { algorithm: 'HS256', expiresIn: '15m' }
+);
+
+// Verify with strict algorithm check
+const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+  algorithms: ['HS256']
+});</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Enforce strong password policies. Implement MFA. Use short-lived JWTs with refresh token rotation. Invalidate sessions on logout. Detect and block credential stuffing.</div>
+    </div>
+
+    <!-- A08 -->
+    <div class="vuln-card" id="a08">
+      <div class="vuln-number">8</div>
+      <div class="vuln-title">A08 – Software & Data Integrity Failures</div>
+      <span class="severity high">High</span>
+      <p>This covers insecure deserialization and CI/CD pipeline integrity issues. The SolarWinds supply chain attack is the defining example — malicious code injected into a trusted software update.</p>
+      <div class="code-label bad">❌ Vulnerable</div>
+      <pre class="code-bad"><code>// Deserializing untrusted data — can lead to RCE
+const userData = serialize.unserialize(req.cookies.user);</code></pre>
+      <div class="code-label good">✅ Fixed</div>
+      <pre class="code-good"><code>// Use JSON with schema validation instead
+const Joi = require('joi');
+const schema = Joi.object({ userId: Joi.string().uuid(), role: Joi.string().valid('user','admin') });
+const { error, value } = schema.validate(JSON.parse(req.cookies.user));
+if (error) throw new Error('Invalid session data');</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Never deserialize untrusted data. Verify package integrity with checksums. Sign your CI/CD pipelines. Use Subresource Integrity (SRI) for CDN-loaded scripts.</div>
+    </div>
+
+    <!-- A09 -->
+    <div class="vuln-card" id="a09">
+      <div class="vuln-number">9</div>
+      <div class="vuln-title">A09 – Security Logging & Monitoring Failures</div>
+      <span class="severity medium">Medium</span>
+      <p>Without proper logging, breaches go undetected for months. The average time to detect a breach is still 197 days. Insufficient logging means attackers can operate freely without triggering any alerts.</p>
+      <div class="code-label good">✅ Structured Security Logging</div>
+      <pre class="code-good"><code>const winston = require('winston');
+const logger = winston.createLogger({
+  level: 'info',
+  format: winston.format.json(),
+  transports: [new winston.transports.File({ filename: 'security.log' })]
+});
+
+// Log security events with context
+app.post('/api/auth/login', async (req, res) => {
+  const { email } = req.body;
+  try {
+    const user = await authenticate(email, req.body.password);
+    logger.info('login_success', { userId: user.id, ip: req.ip, timestamp: new Date() });
+    res.json({ token: generateToken(user) });
+  } catch (err) {
+    logger.warn('login_failed', { email, ip: req.ip, timestamp: new Date() });
+    res.status(401).json({ error: 'Invalid credentials' });
+  }
+});</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Log all authentication events, access control failures, and input validation errors. Set up real-time alerting for suspicious patterns. Use a SIEM tool. Never log passwords or tokens.</div>
+    </div>
+
+    <!-- A10 -->
+    <div class="vuln-card" id="a10">
+      <div class="vuln-number">10</div>
+      <div class="vuln-title">A10 – Server-Side Request Forgery (SSRF)</div>
+      <span class="severity high">High</span>
+      <p>SSRF allows attackers to make the server send requests to unintended locations — including internal services, cloud metadata endpoints (like AWS <code>169.254.169.254</code>), and internal databases.</p>
+      <h3>Attack Scenario</h3>
+      <p>An attacker submits <code>http://169.254.169.254/latest/meta-data/iam/security-credentials/</code> as a URL to fetch, stealing AWS IAM credentials.</p>
+      <div class="code-label bad">❌ Vulnerable</div>
+      <pre class="code-bad"><code>// Fetching user-supplied URL with no validation
+app.post('/api/fetch-preview', async (req, res) => {
+  const response = await fetch(req.body.url); // Attacker controls this!
+  res.json({ content: await response.text() });
+});</code></pre>
+      <div class="code-label good">✅ Fixed</div>
+      <pre class="code-good"><code>const { URL } = require('url');
+const dns = require('dns').promises;
+
+async function isSafeUrl(urlString) {
+  const url = new URL(urlString);
+  // Block non-HTTP protocols
+  if (!['http:', 'https:'].includes(url.protocol)) return false;
+  // Block private/internal IP ranges
+  const addresses = await dns.resolve4(url.hostname);
+  const privateRanges = [/^10\./, /^172\.(1[6-9]|2\d|3[01])\./, /^192\.168\./, /^127\./];
+  return !addresses.some(ip => privateRanges.some(r => r.test(ip)));
+}
+
+app.post('/api/fetch-preview', async (req, res) => {
+  if (!await isSafeUrl(req.body.url))
+    return res.status(400).json({ error: 'URL not allowed' });
+  const response = await fetch(req.body.url);
+  res.json({ content: await response.text() });
+});</code></pre>
+      <div class="tip-box"><strong>💡 Fix:</strong> Validate and sanitize all user-supplied URLs. Block requests to private IP ranges and cloud metadata endpoints. Use an allowlist of permitted domains where possible.</div>
+    </div>
+
+    <!-- SUMMARY -->
+    <h2>Quick Reference Checklist</h2>
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.75rem; margin-bottom:2rem;">
+      <ul style="list-style:none; padding:0;">
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Enforce object-level authorization on every API endpoint</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Use bcrypt/Argon2 for passwords, HTTPS everywhere</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Parameterized queries — never string-concatenate SQL</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Rate limit authentication and sensitive endpoints</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Use <code>helmet</code>, disable verbose errors in production</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Run <code>npm audit</code> in CI/CD, keep dependencies updated</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Implement MFA, short-lived JWTs, session invalidation</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Validate all deserialized data with strict schemas</li>
+        <li style="padding:0.6rem 0; border-bottom:1px solid var(--border); color:var(--text-muted);">✅ Log security events, set up real-time alerting</li>
+        <li style="padding:0.6rem 0; color:var(--text-muted);">✅ Validate URLs server-side, block internal IP ranges</li>
+      </ul>
+    </div>
+
+    <p>Security isn't a one-time task — it's a continuous process. Integrate these checks into your code reviews, add security scanning to your CI/CD pipeline, and schedule regular penetration tests. The cost of prevention is always lower than the cost of a breach.</p>
+
+    <!-- AUTHOR -->
+    <div class="author-box">
+      <div class="author-avatar">RY</div>
+      <div>
+        <strong style="display:block; color:var(--text);">Ritik Yadav</strong>
+        <span style="font-size:0.85rem; color:var(--text-muted);">CTO & Lead Architect at NexaSoft Solutions</span>
+        <p style="font-size:0.88rem; margin-top:0.4rem;">Ritik has 3+ years of experience building secure, scalable systems. He leads NexaSoft's cybersecurity practice and conducts regular security audits for enterprise clients.</p>
+      </div>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-bar">
+      <span>Share this article:</span>
+      <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Copied!'">🔗 Copy Link</button>
+      <a href="https://twitter.com/intent/tweet?text=OWASP Top 10 2025 — great breakdown by @NexaSoft" target="_blank" class="share-btn" style="text-decoration:none;">𝕏 Twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" class="share-btn" style="text-decoration:none;">in LinkedIn</a>
+    </div>
+
+    <!-- RELATED POSTS -->
+    <div class="related-posts">
+      <h3>Related Articles</h3>
+      <div class="grid-3" style="gap:1.5rem;">
+        <div class="blog-card">
+          <div class="blog-thumb b2" style="height:140px; font-size:2rem;">🧠</div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-tag">AI & ML</span><span>Mar 10, 2026</span></div>
+            <h3 style="font-size:0.95rem;">Building Production-Ready RAG Pipelines</h3>
+            <a href="rag-pipelines-langchain.html" class="read-more" style="font-size:0.85rem;">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb b1" style="height:140px; font-size:2rem;">☁️</div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-tag">Cloud</span><span>Feb 28, 2026</span></div>
+            <h3 style="font-size:0.95rem;">Kubernetes Cost Optimization: Cut Your Bill by 40%</h3>
+            <a href="kubernetes-cost-optimization.html" class="read-more" style="font-size:0.85rem;">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb b3" style="height:140px; font-size:2rem;">⚛️</div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="blog-tag">Web Dev</span><span>Mar 5, 2026</span></div>
+            <h3 style="font-size:0.95rem;">Next.js 15 App Router: What Changed</h3>
+            <a href="nextjs-15-app-router.html" class="read-more" style="font-size:0.85rem;">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="site-footer"></div>
+
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

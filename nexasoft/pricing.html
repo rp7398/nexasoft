@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing – NexaSoft Solutions</title>
+  <meta name="description" content="Transparent pricing for web development, app development, and monthly services. Real prices, no hidden costs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .price-range { font-size: 1.9rem; font-weight: 800; line-height: 1.1; margin: 1.25rem 0 0.25rem; }
+    .price-range .currency { font-size: 1.1rem; font-weight: 600; vertical-align: super; }
+    .price-range .usd { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); display: block; margin-top: 0.3rem; }
+    .plan-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem;
+      font-weight: 700; padding: 0.3rem 0.9rem; border-radius: 50px; margin-bottom: 1rem; }
+    .plan-tag.green { background: rgba(0,255,136,0.12); color: #00ff88; border: 1px solid rgba(0,255,136,0.25); }
+    .plan-tag.blue  { background: rgba(0,198,255,0.12); color: var(--accent); border: 1px solid rgba(0,198,255,0.25); }
+    .plan-tag.red   { background: rgba(255,77,109,0.12); color: #ff4d6d; border: 1px solid rgba(255,77,109,0.25); }
+    .section-divider { height: 1px; background: var(--border); margin: 0; }
+    .pricing-tabs { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; }
+    .ptab { padding: 0.65rem 1.6rem; border-radius: 50px; background: var(--bg-card);
+      border: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; transition: all 0.3s; }
+    .ptab.active, .ptab:hover { background: rgba(0,198,255,0.1); border-color: var(--accent); color: var(--accent); }
+    .strategy-box { background: linear-gradient(135deg, rgba(0,198,255,0.06), rgba(123,47,247,0.06));
+      border: 1px solid rgba(0,198,255,0.2); border-radius: var(--radius); padding: 2rem; }
+    .strategy-box h4 { color: var(--text); margin-bottom: 0.5rem; }
+    .trick-card { background: var(--bg-card2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .trick-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .compare-table th { padding: 1rem 1.25rem; font-weight: 700; }
+    .compare-table td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table .plan-col { text-align: center; }
+    .compare-table thead tr { border-bottom: 2px solid var(--border); }
+    .compare-table .highlight-col { background: rgba(0,198,255,0.04); }
+    .yes { color: #00ff88; font-weight: 700; text-align: center; }
+    .no-feat { color: #ff4d6d; text-align: center; }
+    .recurring-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .recurring-card { background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem; position: relative; overflow: hidden; }
+    .recurring-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: var(--grad); }
+    .recurring-price { font-size: 1.6rem; font-weight: 800; margin: 0.75rem 0 0.2rem; }
+    .funnel-steps { display: flex; gap: 0; align-items: stretch; flex-wrap: wrap; }
+    .funnel-step { flex: 1; min-width: 160px; background: var(--bg-card); border: 1px solid var(--border);
+      padding: 1.5rem; text-align: center; position: relative; }
+    .funnel-step:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 50%;
+      transform: translateY(-50%); color: var(--accent); font-size: 1.2rem; z-index: 1; }
+    .funnel-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .funnel-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; background: rgba(0,198,255,0.08); border-color: var(--accent); }
+    .funnel-step .step-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .funnel-step h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 0.25rem; }
+    .funnel-step p { font-size: 0.82rem; }
+    @media(max-width:768px) {
+      .recurring-grid { grid-template-columns: 1fr; }
+      .funnel-step:not(:last-child)::after { display: none; }
+      .funnel-step { border-radius: 0; }
+      .funnel-step:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+      .funnel-step:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+    }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">Pricing Plans</p>
+    <h1>Transparent Pricing, <span class="gradient-text">No Surprises</span></h1>
+    <p>Real prices for real businesses. We sell results — not just code. All prices in ₹ INR with USD shown for international clients.</p>
+  </div>
+</section>
+
+<!-- ===== WEBSITE DEVELOPMENT ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Website Development</p>
+      <h2>Website <span class="gradient-text">Packages</span></h2>
+      <p>We help businesses generate leads with high-converting websites — not just pretty pages.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- BASIC -->
+      <div class="pricing-card animate">
+        <span class="plan-tag green">🟢 Basic Package</span>
+        <div style="font-size:2rem; margin-bottom:0.25rem;">🌱</div>
+        <h3>Starter</h3>
+        <p>Perfect for small businesses needing a clean, professional online presence fast.</p>
+        <div class="price-range">
+          <span class="currency">₹</span>10,000 – 25,000
+          <span class="usd">~ $120 – $300 USD</span>
+        </div>
+        <div class="price-period" style="margin-bottom:1.5rem;">Delivered in 7 days · 3–5 pages</div>
+        <ul class="price-features">
+          <li>3–5 pages</li>
+          <li>Basic responsive design</li>
+          <li>Contact form</li>
+          <li>Google Maps integration</li>
+          <li>Mobile friendly</li>
+          <li>30-day support</li>
+          <li class="no">Custom animations</li>
+          <li class="no">SEO optimization</li>
+          <li class="no">Admin panel</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started</a>
+        <p style="font-size:0.78rem; text-align:center; margin-top:0.75rem; color:var(--accent3);">👉 For small businesses</p>
+      </div>
+
+      <!-- STANDARD -->
+      <div class="pricing-card featured animate animate-delay-1">
+        <div class="pricing-badge">Most Popular ⭐</div>
+        <span class="plan-tag blue">🔵 Standard Package</span>
+        <div style="font-size:2rem; margin-bottom:0.25rem;">🚀</div>
+        <h3>Growth</h3>
+        <p>The sweet spot — a powerful, lead-generating website built to convert visitors into customers.</p>
+        <div class="price-range" style="background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+          <span class="currency" style="-webkit-text-fill-color:var(--accent);">₹</span>30,000 – 70,000
+          <span class="usd" style="-webkit-text-fill-color:var(--text-muted);">~ $360 – $840 USD</span>
+        </div>
+        <div class="price-period" style="margin-bottom:1.5rem;">Delivered in 2–3 weeks · 5–10 pages</div>
+        <ul class="price-features">
+          <li>5–10 pages</li>
+          <li>Responsive custom design</li>
+          <li>Basic SEO setup</li>
+          <li>Contact & enquiry forms</li>
+          <li>WhatsApp chat button</li>
+          <li>Google Analytics</li>
+          <li>Social media links</li>
+          <li>90-day support</li>
+          <li class="no">Admin panel</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%; justify-content:center;">Get Started →</a>
+        <p style="font-size:0.78rem; text-align:center; margin-top:0.75rem; color:var(--accent);">👉 Most popular — focus here</p>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="pricing-card animate animate-delay-2">
+        <span class="plan-tag red">🔴 Premium Package</span>
+        <div style="font-size:2rem; margin-bottom:0.25rem;">💎</div>
+        <h3>Pro</h3>
+        <p>For businesses that want a fully custom, high-performance web presence with all the bells and whistles.</p>
+        <div class="price-range">
+          <span class="currency">₹</span>80,000 – 2,00,000+
+          <span class="usd">~ $960 – $2,400+ USD</span>
+        </div>
+        <div class="price-period" style="margin-bottom:1.5rem;">4–8 weeks · Unlimited pages</div>
+        <ul class="price-features">
+          <li>Custom UI/UX design</li>
+          <li>Admin panel / CMS</li>
+          <li>API integrations</li>
+          <li>Speed optimization</li>
+          <li>Advanced SEO</li>
+          <li>Payment gateway</li>
+          <li>Database architecture</li>
+          <li>12-month support</li>
+          <li>Dedicated project manager</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%; justify-content:center;">Contact Us</a>
+        <p style="font-size:0.78rem; text-align:center; margin-top:0.75rem; color:#ff4d6d;">👉 High-value clients</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUICK COMPARISON TABLE -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Compare Plans</p>
+      <h2>What's <span class="gradient-text">Included</span></h2>
+    </div>
+    <div style="overflow-x:auto; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="text-align:left; padding:1.25rem; color:var(--text-muted);">Feature</th>
+            <th class="plan-col" style="color:var(--text);">Starter<br/><small style="font-weight:400; color:var(--text-muted);">₹10K–25K</small></th>
+            <th class="plan-col highlight-col" style="color:var(--accent);">Growth ⭐<br/><small style="font-weight:400; color:var(--text-muted);">₹30K–70K</small></th>
+            <th class="plan-col" style="color:var(--text);">Pro<br/><small style="font-weight:400; color:var(--text-muted);">₹80K–2L+</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>No. of Pages</td><td class="plan-col">3–5</td><td class="plan-col highlight-col">5–10</td><td class="plan-col">Unlimited</td></tr>
+          <tr><td>Responsive Design</td><td class="yes">✓</td><td class="yes highlight-col">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Contact Form</td><td class="yes">✓</td><td class="yes highlight-col">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Basic SEO</td><td class="no-feat">✕</td><td class="yes highlight-col">✓</td><td class="yes">✓</td></tr>
+          <tr><td>WhatsApp Button</td><td class="no-feat">✕</td><td class="yes highlight-col">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Custom UI/UX Design</td><td class="no-feat">✕</td><td class="no-feat highlight-col">✕</td><td class="yes">✓</td></tr>
+          <tr><td>Admin Panel / CMS</td><td class="no-feat">✕</td><td class="no-feat highlight-col">✕</td><td class="yes">✓</td></tr>
+          <tr><td>API Integrations</td><td class="no-feat">✕</td><td class="no-feat highlight-col">✕</td><td class="yes">✓</td></tr>
+          <tr><td>Speed Optimization</td><td class="no-feat">✕</td><td class="no-feat highlight-col">✕</td><td class="yes">✓</td></tr>
+          <tr><td>Post-Launch Support</td><td class="plan-col">30 days</td><td class="plan-col highlight-col">90 days</td><td class="plan-col">12 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- APP DEVELOPMENT -->
+<section class="section" style="background: linear-gradient(180deg, transparent, rgba(123,47,247,0.05), transparent);">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">App Development</p>
+      <h2>Mobile App <span class="gradient-text">Pricing</span></h2>
+      <p>Android & iOS apps built with Flutter and React Native — from MVP to enterprise-grade.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card animate">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">📱</div>
+        <h3>Basic App</h3>
+        <p>Simple apps with core features — ideal for MVPs, internal tools, or single-purpose apps.</p>
+        <div class="price-range">
+          <span class="currency">₹</span>50,000 – 1,50,000
+          <span class="usd">~ $600 – $1,800 USD</span>
+        </div>
+        <div class="price-period" style="margin-bottom:1.5rem;">6–10 weeks delivery</div>
+        <ul class="price-features">
+          <li>Android or iOS</li>
+          <li>Up to 5 screens</li>
+          <li>Basic UI design</li>
+          <li>Firebase backend</li>
+          <li>Push notifications</li>
+          <li class="no">Payment gateway</li>
+          <li class="no">Admin dashboard</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%; justify-content:center;">Get a Quote</a>
+      </div>
+
+      <div class="pricing-card featured animate animate-delay-1">
+        <div class="pricing-badge">Most Popular</div>
+        <div style="font-size:2rem; margin-bottom:0.5rem;">🚀</div>
+        <h3>Medium App</h3>
+        <p>Full-featured apps with custom UI, payments, and real-time functionality for growing businesses.</p>
+        <div class="price-range" style="background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+          <span class="currency" style="-webkit-text-fill-color:var(--accent);">₹</span>1,50,000 – 5,00,000
+          <span class="usd" style="-webkit-text-fill-color:var(--text-muted);">~ $1,800 – $6,000 USD</span>
+        </div>
+        <div class="price-period" style="margin-bottom:1.5rem;">10–18 weeks delivery</div>
+        <ul class="price-features">
+          <li>Android + iOS (Flutter)</li>
+          <li>Custom UI/UX design</li>
+          <li>Payment gateway</li>
+          <li>Admin dashboard</li>
+          <li>Real-time features</li>
+          <li>API integrations</li>
+          <li>App Store submission</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%; justify-content:center;">Get a Quote →</a>
+      </div>
+
+      <div class="pricing-card animate animate-delay-2">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">💎</div>
+        <h3>Advanced App</h3>
+        <p>Enterprise-grade apps with complex logic, AI features, and scalable cloud infrastructure.</p>
+        <div class="price-range">
+          <span class="currency">₹</span>5,00,000+
+          <span class="usd">~ $6,000+ USD</span>
+        </div>
+        <div class="price-period" style="margin-bottom:1.5rem;">20+ weeks · Custom scope</div>
+        <ul class="price-features">
+          <li>Cross-platform (Flutter)</li>
+          <li>AI/ML features</li>
+          <li>Scalable cloud backend</li>
+          <li>Advanced analytics</li>
+          <li>Multi-role admin panel</li>
+          <li>Dedicated team</li>
+          <li>SLA & 12-month support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%; justify-content:center;">Contact Us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MONTHLY RECURRING SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Monthly Recurring Services</p>
+      <h2>Where the <span class="gradient-text">Real Money</span> Comes From 💵</h2>
+      <p>Recurring revenue that keeps your business growing month after month.</p>
+    </div>
+    <div class="recurring-grid">
+
+      <div class="recurring-card animate">
+        <div style="font-size:1.75rem; margin-bottom:0.5rem;">🔧</div>
+        <h3>Website Maintenance</h3>
+        <p>Regular updates, backups, security patches, and performance monitoring.</p>
+        <div class="recurring-price">₹3,000 – 15,000<span style="font-size:1rem; font-weight:400; color:var(--text-muted);"> /month</span></div>
+        <p style="font-size:0.8rem; margin-top:0.25rem;">~ $36 – $180 USD/month</p>
+        <ul class="price-features" style="margin-top:1.25rem;">
+          <li>Monthly updates</li>
+          <li>Security patches</li>
+          <li>Uptime monitoring</li>
+          <li>Monthly report</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:1.5rem;">Get Started</a>
+      </div>
+
+      <div class="recurring-card animate animate-delay-1" style="border-color:var(--accent); background:var(--bg-card2);">
+        <div style="font-size:1.75rem; margin-bottom:0.5rem;">📈</div>
+        <h3>SEO Services</h3>
+        <p>Rank higher on Google, drive organic traffic, and generate consistent leads every month.</p>
+        <div class="recurring-price" style="background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">₹10,000 – 50,000<span style="font-size:1rem; font-weight:400; -webkit-text-fill-color:var(--text-muted);"> /month</span></div>
+        <p style="font-size:0.8rem; margin-top:0.25rem;">~ $120 – $600 USD/month</p>
+        <ul class="price-features" style="margin-top:1.25rem;">
+          <li>Keyword research</li>
+          <li>On-page SEO</li>
+          <li>Content strategy</li>
+          <li>Monthly ranking report</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:1.5rem;">Get Started →</a>
+      </div>
+
+      <div class="recurring-card animate animate-delay-2">
+        <div style="font-size:1.75rem; margin-bottom:0.5rem;">🌐</div>
+        <h3>Hosting & Domain</h3>
+        <p>Managed hosting with SSL, CDN, daily backups, and domain management — zero headaches.</p>
+        <div class="recurring-price">₹2,000 – 10,000<span style="font-size:1rem; font-weight:400; color:var(--text-muted);"> /year</span></div>
+        <p style="font-size:0.8rem; margin-top:0.25rem;">~ $24 – $120 USD/year</p>
+        <ul class="price-features" style="margin-top:1.25rem;">
+          <li>SSL certificate</li>
+          <li>Daily backups</li>
+          <li>CDN setup</li>
+          <li>Domain management</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:1.5rem;">Get Started</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SMART PRICING STRATEGY -->
+<section class="section" style="background: linear-gradient(180deg, transparent, rgba(0,198,255,0.04), transparent);">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Smart Strategy</p>
+      <h2>We Sell <span class="gradient-text">Results</span>, Not Code 🔥</h2>
+      <p>Instead of saying "we build websites" — we say "we help businesses generate leads with high-converting websites."</p>
+    </div>
+
+    <div class="grid-2" style="gap:2rem; margin-bottom:3rem;">
+      <div class="strategy-box">
+        <div style="font-size:1.5rem; margin-bottom:0.75rem;">❌ Old Way</div>
+        <h4 style="color:var(--text-muted); font-weight:500; font-size:1rem;">"We build websites for businesses."</h4>
+        <p style="margin-top:0.5rem; font-size:0.9rem;">Generic, forgettable, price-focused. Clients compare you on cost alone.</p>
+      </div>
+      <div class="strategy-box" style="border-color:var(--accent3); background: rgba(0,255,136,0.04);">
+        <div style="font-size:1.5rem; margin-bottom:0.75rem;">✅ NexaSoft Way</div>
+        <h4 style="color:var(--accent3); font-size:1rem;">"We help businesses generate leads with high-converting websites."</h4>
+        <p style="margin-top:0.5rem; font-size:0.9rem;">Value-focused, outcome-driven. Clients pay for results, not hours.</p>
+      </div>
+    </div>
+
+    <!-- CLIENT FUNNEL -->
+    <div class="section-header" style="margin-bottom:2rem;">
+      <p class="section-label">Client Attraction Funnel</p>
+      <h2>The <span class="gradient-text">3-Step Upsell</span> Strategy 🧲</h2>
+    </div>
+    <div class="funnel-steps" style="margin-bottom:3rem;">
+      <div class="funnel-step">
+        <div class="step-icon">🎁</div>
+        <h4>Free Consultation</h4>
+        <p>Understand their business & pain points</p>
+      </div>
+      <div class="funnel-step">
+        <div class="step-icon">🏷️</div>
+        <h4>Low Entry Offer</h4>
+        <p>₹5,000 landing page to get them started</p>
+      </div>
+      <div class="funnel-step">
+        <div class="step-icon">📈</div>
+        <h4>Upsell Full Website</h4>
+        <p>₹30K–70K Growth package</p>
+      </div>
+      <div class="funnel-step">
+        <div class="step-icon">🔄</div>
+        <h4>Monthly Retainer</h4>
+        <p>SEO + Maintenance = recurring revenue</p>
+      </div>
+    </div>
+
+    <!-- GROWTH IDEAS -->
+    <div class="section-header" style="margin-bottom:2rem;">
+      <p class="section-label">Extra Growth Ideas</p>
+      <h2>Scale Your <span class="gradient-text">Business Faster</span> 🚀</h2>
+    </div>
+    <div class="grid-4">
+      <div class="trick-card animate">
+        <div class="trick-icon">⚡</div>
+        <div><h4 style="color:var(--text); font-size:0.95rem; margin-bottom:0.3rem;">Website in 7 Days</h4><p style="font-size:0.85rem;">Offer guaranteed fast delivery as a premium service</p></div>
+      </div>
+      <div class="trick-card animate animate-delay-1">
+        <div class="trick-icon">🔍</div>
+        <div><h4 style="color:var(--text); font-size:0.95rem; margin-bottom:0.3rem;">Free Website Audit</h4><p style="font-size:0.85rem;">Give free audits to businesses — convert them into clients</p></div>
+      </div>
+      <div class="trick-card animate animate-delay-2">
+        <div class="trick-icon">🤝</div>
+        <div><h4 style="color:var(--text); font-size:0.95rem; margin-bottom:0.3rem;">Agency Partnerships</h4><p style="font-size:0.85rem;">Partner with marketing agencies for referral revenue</p></div>
+      </div>
+      <div class="trick-card animate animate-delay-3">
+        <div class="trick-icon">🏆</div>
+        <div><h4 style="color:var(--text); font-size:0.95rem; margin-bottom:0.3rem;">Portfolio First</h4><p style="font-size:0.85rem;">Build 3–5 portfolio projects to establish credibility fast</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label">Get a Free Quote</p>
+    <h2>Not Sure Which Plan <span class="gradient-text">Fits You?</span></h2>
+    <p>Book a free 30-minute consultation. We'll understand your goals and recommend the right package — no pressure.</p>
+    <div class="btn-group" style="justify-content:center;">
+      <a href="contact.html" class="btn btn-primary">Book Free Consultation →</a>
+      <a href="https://wa.me/917398249907?text=Hi%20NexaSoft%2C%20I%20visited%20your%20pricing%20page%20and%20I%27m%20interested%20in%20your%20services.%20Can%20you%20help%20me%20choose%20the%20right%20plan%3F" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

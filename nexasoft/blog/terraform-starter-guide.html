@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrastructure as Code with Terraform: A Practical Starter Guide – NexaSoft Blog</title>
+  <meta name="description" content="Stop clicking through cloud consoles. Set up reproducible, version-controlled infrastructure with Terraform from day one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="post-hero">
+  <div class="container">
+    <div class="post-meta">
+      <span class="badge">Cloud</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">January 22, 2026</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">6 min read</span>
+    </div>
+    <h1>Infrastructure as Code with Terraform: A Practical Starter Guide</h1>
+    <p class="post-excerpt">Stop clicking through cloud consoles. This guide walks you through setting up reproducible, version-controlled infrastructure with Terraform from day one.</p>
+    <div class="post-author">
+      <div class="author-avatar">RY</div>
+      <div><div class="author-name">Ritik Yadav</div><div class="author-role">CTO & Lead Architect, NexaSoft</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="post-layout">
+      <article class="post-content">
+        <p>Every team eventually hits the same wall: someone manually clicked through the AWS console six months ago, nobody documented it, and now nobody knows how to reproduce it. Terraform solves this by treating infrastructure like code — versioned, reviewable, and repeatable.</p>
+
+        <h2>Why Terraform Over Other IaC Tools?</h2>
+        <p>Terraform is cloud-agnostic, has a massive provider ecosystem (1,000+ providers), and uses a declarative HCL syntax that's easy to read. Unlike CloudFormation, it works across AWS, GCP, Azure, and even third-party services like Cloudflare and Datadog in the same codebase.</p>
+
+        <h2>Installing Terraform</h2>
+        <pre># macOS
+brew install terraform
+
+# Ubuntu/Debian
+sudo apt-get install terraform
+
+# Verify
+terraform version</pre>
+
+        <h2>Your First Terraform Project</h2>
+        <p>Create a new directory and a <code>main.tf</code> file. Here's a minimal AWS setup that provisions an S3 bucket:</p>
+        <pre>terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_s3_bucket" "app_assets" {
+  bucket = "my-app-assets-prod"
+
+  tags = {
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}</pre>
+        <p>Then run:</p>
+        <pre>terraform init      # download providers
+terraform plan      # preview changes
+terraform apply     # apply changes</pre>
+
+        <h2>Remote State — Do This From Day One</h2>
+        <p>By default Terraform stores state locally in <code>terraform.tfstate</code>. This breaks the moment you work in a team. Store state remotely in S3 with DynamoDB locking:</p>
+        <pre>terraform {
+  backend "s3" {
+    bucket         = "my-terraform-state"
+    key            = "prod/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "terraform-locks"
+    encrypt        = true
+  }
+}</pre>
+        <div class="callout">
+          <p>💡 <strong>Never commit <code>terraform.tfstate</code> to Git.</strong> It contains sensitive values in plaintext. Add it to <code>.gitignore</code> immediately.</p>
+        </div>
+
+        <h2>Variables and Environments</h2>
+        <p>Hardcoding values is an anti-pattern. Use variables to make your configs reusable across environments:</p>
+        <pre># variables.tf
+variable "environment" {
+  type    = string
+  default = "staging"
+}
+
+variable "instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+
+# terraform.tfvars (for production)
+environment   = "production"
+instance_type = "t3.medium"</pre>
+
+        <h2>Modules: Reusable Infrastructure Components</h2>
+        <p>Once you have a working config, wrap it in a module so other projects can reuse it:</p>
+        <pre>module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "5.0.0"
+
+  name = "my-vpc"
+  cidr = "10.0.0.0/16"
+
+  azs             = ["ap-south-1a", "ap-south-1b"]
+  private_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
+  public_subnets  = ["10.0.101.0/24", "10.0.102.0/24"]
+}</pre>
+        <p>The Terraform Registry has battle-tested modules for VPCs, EKS clusters, RDS, and almost everything else you'll need.</p>
+
+        <h2>CI/CD Integration</h2>
+        <p>Run <code>terraform plan</code> on every pull request so the team can review infrastructure changes before they're applied — just like code review. Use <code>terraform apply</code> only on merge to main, ideally via GitHub Actions or GitLab CI.</p>
+
+        <div class="post-tags">
+          <span class="tech-tag">Terraform</span><span class="tech-tag">AWS</span>
+          <span class="tech-tag">DevOps</span><span class="tech-tag">IaC</span>
+        </div>
+
+        <div class="post-nav">
+          <div class="post-nav-item">
+            <div class="nav-dir">← Previous</div>
+            <a href="fine-tuning-vs-prompt-engineering.html" class="nav-title">Fine-Tuning vs Prompt Engineering: When to Use Each</a>
+          </div>
+          <div class="post-nav-item next">
+            <div class="nav-dir">Next →</div>
+            <a href="core-web-vitals-2026.html" class="nav-title">Core Web Vitals in 2026: The Complete Optimization Checklist</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h4>Table of Contents</h4>
+          <nav class="toc-list">
+            <a href="#why">Why Terraform?</a>
+            <a href="#install">Installing Terraform</a>
+            <a href="#first-project">Your First Project</a>
+            <a href="#remote-state">Remote State</a>
+            <a href="#variables">Variables & Environments</a>
+            <a href="#modules">Modules</a>
+            <a href="#cicd">CI/CD Integration</a>
+          </nav>
+        </div>
+        <div class="sidebar-card">
+          <h4>Related Articles</h4>
+          <div class="related-post"><span class="rp-icon">☁️</span><div><a href="kubernetes-cost-optimization.html">Kubernetes Cost Optimization</a><span>Feb 28, 2026</span></div></div>
+          <div class="related-post"><span class="rp-icon">🤖</span><div><a href="ai-agents-replacing-workflows.html">How AI Agents Are Replacing Workflows</a><span>Mar 15, 2026</span></div></div>
+        </div>
+        <div class="sidebar-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.75rem;">🏗️</div>
+          <h4>Cloud Setup Help</h4>
+          <p style="font-size:0.85rem; margin:0.5rem 0 1rem;">Need help setting up your cloud infrastructure the right way?</p>
+          <a href="../contact.html" class="btn btn-primary" style="width:100%; justify-content:center; font-size:0.9rem;">Talk to Us →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

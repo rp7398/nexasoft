@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – NexaSoft Solutions</title>
+  <meta name="description" content="Get in touch with NexaSoft Solutions. Start your project, request a quote, or ask us anything." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .form-status { display:none; padding:1rem 1.25rem; border-radius:10px; font-size:0.95rem;
+      font-weight:500; margin-top:1rem; text-align:center; }
+    .form-status.success { background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3);
+      color:#00ff88; display:block; }
+    .form-status.error { background:rgba(255,77,109,0.1); border:1px solid rgba(255,77,109,0.3);
+      color:#ff4d6d; display:block; }
+    .submit-btn { position:relative; overflow:hidden; }
+    .submit-btn .btn-loader { display:none; width:18px; height:18px; border:2px solid rgba(255,255,255,0.3);
+      border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; }
+    .submit-btn.loading .btn-text { display:none; }
+    .submit-btn.loading .btn-loader { display:inline-block; }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h1>Let's Build Something <span class="gradient-text">Together</span></h1>
+    <p>Have a project in mind? We'd love to hear about it. Send us a message and we'll get back to you within 24 hours.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div>
+          <p class="section-label">Contact Info</p>
+          <h2>We're Here to <span class="gradient-text">Help</span></h2>
+          <p style="margin-top:0.75rem;">Whether you're ready to start a project or just exploring options, our team is ready to answer your questions.</p>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><strong style="display:block; margin-bottom:0.25rem;">Email Us</strong><a href="mailto:infonexasoft@gmail.com" style="color:var(--accent);">infonexasoft@gmail.com</a><p style="font-size:0.85rem; margin-top:0.25rem;">We reply within 24 hours</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong style="display:block; margin-bottom:0.25rem;">Call / WhatsApp</strong><a href="tel:+917398249907" style="color:var(--accent);">+91 73982 49907</a><p style="font-size:0.85rem; margin-top:0.25rem;">Mon–Sat, 10am–7pm IST</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong style="display:block; margin-bottom:0.25rem;">Visit Us</strong><span style="color:var(--text-muted);">Andheri East, Mumbai – 400069<br/>Maharashtra, India</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><strong style="display:block; margin-bottom:0.25rem;">Live Chat</strong><span style="color:var(--text-muted);">Available on our website<br/>Mon–Sat, 10am–7pm IST</span></div>
+        </div>
+        <div class="map-placeholder">📍 Mumbai, Maharashtra, India — Map Embed Here</div>
+      </div>
+
+      <div>
+        <div class="card" style="padding:2.5rem;">
+          <h3 style="margin-bottom:0.5rem;">Send Us a Message</h3>
+          <p style="margin-bottom:2rem; font-size:0.9rem;">Fill out the form and we'll get back to you with a tailored response.</p>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="from_firstname" placeholder="Rahul" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="from_lastname" placeholder="Sharma" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="from_email" placeholder="rahul@company.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="from_phone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="from_company" placeholder="Your Company Pvt. Ltd." />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interested In *</label>
+              <select id="service" name="service_type" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option>Web Development</option>
+                <option>Mobile App Development</option>
+                <option>Custom Software</option>
+                <option>E-Commerce Development</option>
+                <option>AI & Automation</option>
+                <option>Cloud Solutions</option>
+                <option>Cybersecurity</option>
+                <option>Data Analytics</option>
+                <option>SEO & Digital Marketing</option>
+                <option>UI/UX Design</option>
+                <option>Website Maintenance</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget">Estimated Budget</label>
+              <select id="budget" name="budget_range">
+                <option value="" disabled selected>Select budget range...</option>
+                <option>Under ₹50,000 (~ $600)</option>
+                <option>₹50,000 – ₹1,50,000 (~ $600–$1,800)</option>
+                <option>₹1,50,000 – ₹5,00,000 (~ $1,800–$6,000)</option>
+                <option>₹5,00,000 – ₹15,00,000 (~ $6,000–$18,000)</option>
+                <option>₹15,00,000+ (~ $18,000+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details *</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us about your project, goals, and timeline..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn" style="width:100%; justify-content:center; font-size:1rem; padding:1rem;">
+              <span class="btn-text">Send Message →</span>
+              <span class="btn-loader"></span>
+            </button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background: linear-gradient(180deg, transparent, rgba(0,198,255,0.04), transparent);">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">FAQ</p>
+      <h2>Common <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-question">What information do you need to start a project? <span class="faq-icon">+</span></button><div class="faq-answer"><p>We need a brief description of your project goals, target audience, desired features, timeline, and budget range. The more detail you provide, the more accurate our proposal will be.</p></div></div>
+      <div class="faq-item"><button class="faq-question">How quickly will you respond to my inquiry? <span class="faq-icon">+</span></button><div class="faq-answer"><p>We respond to all inquiries within 24 business hours. For urgent projects, you can call us directly or use our live chat for immediate assistance.</p></div></div>
+      <div class="faq-item"><button class="faq-question">Do you sign NDAs? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Absolutely. We're happy to sign a mutual NDA before discussing your project details. Protecting your intellectual property and business ideas is a priority for us.</p></div></div>
+      <div class="faq-item"><button class="faq-question">What payment methods do you accept? <span class="faq-icon">+</span></button><div class="faq-answer"><p>We accept bank transfers, credit cards, and PayPal. Projects are typically structured with a 30% upfront deposit, 40% at midpoint, and 30% upon delivery.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<!-- ============================================================
+  EMAILJS SETUP — 3 STEPS (one-time, takes 5 minutes)
+  ============================================================
+  1. Go to https://www.emailjs.com → Sign up FREE (Gmail login works)
+  2. Dashboard → Add Service → Choose Gmail → connect infonexasoft173@gmail.com
+     → Copy the SERVICE ID (e.g. "service_abc123")
+  3. Email Templates → Create Template → paste this template body:
+
+     Subject: 🔔 New Enquiry from {{from_firstname}} {{from_lastname}}
+
+     Name:    {{from_firstname}} {{from_lastname}}
+     Email:   {{from_email}}
+     Phone:   {{from_phone}}
+     Company: {{from_company}}
+     Service: {{service_type}}
+     Budget:  {{budget_range}}
+
+     Message:
+     {{message}}
+
+     → Copy the TEMPLATE ID (e.g. "template_xyz789")
+  4. Account → API Keys → Copy your PUBLIC KEY (e.g. "user_XXXXXXXX")
+  5. Paste all three values below ↓
+  ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // ── PASTE YOUR KEYS HERE ──────────────────────────────────
+  const EMAILJS_PUBLIC_KEY  = 'H9wR9hHCP3MwH2QEk';    // from Account → API Keys
+  const EMAILJS_SERVICE_ID  = 'service_uo6y1s8';    // from Email Services
+  const EMAILJS_TEMPLATE_ID = 'template_xj14l6l';   // from Email Templates
+
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form    = this;
+    const btn     = form.querySelector('.submit-btn');
+    const status  = document.getElementById('formStatus');
+
+    // Basic validation
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(field => {
+      field.style.borderColor = '';
+      if (!field.value.trim()) {
+        field.style.borderColor = '#ff4d6d';
+        valid = false;
+      }
+    });
+    if (!valid) {
+      status.className = 'form-status error';
+      status.textContent = '⚠️ Please fill in all required fields.';
+      return;
+    }
+
+    // Loading state
+    btn.classList.add('loading');
+    btn.disabled = true;
+    status.className = 'form-status';
+    status.textContent = '';
+
+    // Collect all form data as template params
+    const params = {
+      from_firstname : document.getElementById('firstName').value.trim(),
+      from_lastname  : document.getElementById('lastName').value.trim(),
+      from_email     : document.getElementById('email').value.trim(),
+      from_phone     : document.getElementById('phone').value.trim() || 'Not provided',
+      from_company   : document.getElementById('company').value.trim() || 'Not provided',
+      service_type   : document.getElementById('service').value,
+      budget_range   : document.getElementById('budget').value || 'Not specified',
+      message        : document.getElementById('message').value.trim(),
+      reply_to       : document.getElementById('email').value.trim(),
+      sent_at        : new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+      .then(() => {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        status.className = 'form-status success';
+        status.textContent = '✅ Message sent! We\'ll get back to you within 24 hours.';
+        form.reset();
+        // Scroll status into view
+        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      })
+      .catch((err) => {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        status.className = 'form-status error';
+        const reason = err?.text || err?.message || JSON.stringify(err);
+        status.textContent = '❌ Error: ' + reason;
+        console.error('EmailJS error:', err);
+      });
+  });
+
+  // Clear field error highlight on input
+  document.querySelectorAll('#contactForm [required]').forEach(field => {
+    field.addEventListener('input', () => field.style.borderColor = '');
+  });
+</script>
+</body>
+</html>

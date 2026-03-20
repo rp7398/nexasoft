@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine-Tuning vs Prompt Engineering: When to Use Each – NexaSoft Blog</title>
+  <meta name="description" content="Not every AI use case needs fine-tuning. We break down the cost-benefit tradeoffs and share a decision framework for choosing the right approach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="post-hero">
+  <div class="container">
+    <div class="post-meta">
+      <span class="badge">AI & ML</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">January 30, 2026</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">8 min read</span>
+    </div>
+    <h1>Fine-Tuning vs Prompt Engineering: <span class="gradient-text">When to Use Each</span></h1>
+    <p class="post-excerpt">Not every AI use case needs fine-tuning. We break down the cost-benefit tradeoffs and share a decision framework for choosing the right approach for your project.</p>
+    <div class="post-author">
+      <div class="author-avatar">KG</div>
+      <div><div class="author-name">Khushi Grewal</div><div class="author-role">Head of AI & ML, NexaSoft</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="post-layout">
+      <article class="post-content">
+
+        <p>One of the most common questions we get from clients building AI features: <em>"Should we fine-tune a model or just use prompt engineering?"</em> The answer depends on your use case, budget, and how much data you have. Let's break it down properly.</p>
+
+        <h2>What Is Prompt Engineering?</h2>
+        <p>Prompt engineering is the practice of crafting inputs to a pre-trained model to get the output you want — without changing the model's weights. This includes system prompts, few-shot examples, chain-of-thought instructions, and output format specifications.</p>
+
+        <pre><code>// Example: Few-shot prompt for sentiment classification
+const prompt = `
+Classify the sentiment of each review as Positive, Negative, or Neutral.
+
+Review: "The product arrived on time and works perfectly."
+S

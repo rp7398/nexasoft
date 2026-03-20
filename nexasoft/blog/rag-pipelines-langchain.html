@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Production-Ready RAG Pipelines with LangChain – NexaSoft Blog</title>
+  <meta name="description" content="A practical guide to building retrieval-augmented generation systems that actually work in production." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="post-hero">
+  <div class="container">
+    <div class="post-meta">
+      <span class="badge">AI & ML</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">March 10, 2026</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">6 min read</span>
+    </div>
+    <h1>Building Production-Ready RAG Pipelines with LangChain</h1>
+    <p class="post-excerpt">A practical guide to building retrieval-augmented generation systems that actually work in production — covering chunking strategies, vector stores, and evaluation.</p>
+    <div class="post-author">
+      <div class="author-avatar">KG</div>
+      <div><div class="author-name">Khushi Grewal</div><div class="author-role">Head of AI & ML, NexaSoft</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="post-layout">
+      <article class="post-content">
+        <p>RAG (Retrieval-Augmented Generation) is the most practical way to give LLMs access to your private data without fine-tuning. But most tutorials show you the happy path. This guide covers what actually breaks in production and how to fix it.</p>
+
+        <h2>Why RAG Fails in Production</h2>
+        <p>The demo works great. You chunk your docs, embed them, store in a vector DB, and the LLM answers questions perfectly. Then you go to production and:</p>
+        <ul>
+          <li>Retrieval returns irrelevant chunks for real user queries</li>
+          <li>The LLM hallucinates when retrieved context is partial</li>
+          <li>Latency spikes under load</li>
+          <li>You have no idea which queries are failing</li>
+        </ul>
+        <p>Each of these has a fix. Let's go through them.</p>
+
+        <h2>Chunking Strategy Matters More Than You Think</h2>
+        <p>The default "split every 1000 characters" approach is a starting point, not a solution. Here's what works better:</p>
+        <h3>Semantic Chunking</h3>
+        <p>Instead of splitting by character count, split by semantic boundaries — paragraph breaks, section headers, or sentence similarity thresholds. LangChain's <code>SemanticChunker</code> does this automatically.</p>
+        <pre>from langchain_experimental.text_splitter import SemanticChunker
+from langchain_openai.embeddings import OpenAIEmbeddings
+
+splitter = SemanticChunker(
+    OpenAIEmbeddings(),
+    breakpoint_threshold_type="percentile"
+)
+chunks = splitter.split_text(document)</pre>
+
+        <h3>Hierarchical Chunking</h3>
+        <p>Store both small chunks (for precise retrieval) and their parent sections (for full context). Retrieve small, return large. This is called "parent document retrieval" and dramatically improves answer quality.</p>
+
+        <h2>Choosing and Configuring Your Vector Store</h2>
+        <p>For production, your choice depends on scale and infrastructure:</p>
+        <ul>
+          <li><strong>Pinecone</strong> — managed, scales easily, good for most teams</li>
+          <li><strong>Weaviate</strong> — self-hosted option with hybrid search built in</li>
+          <li><strong>pgvector</strong> — if you're already on Postgres and scale is modest</li>
+          <li><strong>Qdrant</strong> — fast, open-source, great filtering support</li>
+        </ul>
+        <div class="callout">
+          <p>💡 <strong>Tip:</strong> Enable hybrid search (dense + sparse vectors) from day one. It consistently outperforms pure semantic search on domain-specific queries.</p>
+        </div>
+
+        <h2>Evaluating RAG Quality</h2>
+        <p>You can't improve what you don't measure. Set up evaluation before you ship:</p>
+        <ul>
+          <li><strong>Retrieval recall</strong> — are the right chunks being retrieved?</li>
+          <li><strong>Answer faithfulness</strong> — is the LLM sticking to the retrieved context?</li>
+          <li><strong>Answer relevance</strong> — does the answer actually address the question?</li>
+        </ul>
+        <p>Use <strong>RAGAS</strong> (open-source) or <strong>LangSmith</strong> for automated evaluation. Build a golden dataset of 50–100 question/answer pairs from your domain and run evals on every pipeline change.</p>
+
+        <h2>Production Checklist</h2>
+        <ul>
+          <li>Semantic or hierarchical chunking (not naive character splits)</li>
+          <li>Hybrid search enabled on your vector store</li>
+          <li>Query rewriting / HyDE for better retrieval</li>
+          <li>Automated evaluation pipeline with RAGAS</li>
+          <li>Logging every query + retrieved chunks for debugging</li>
+          <li>Fallback behavior when retrieval confidence is low</li>
+        </ul>
+
+        <div class="post-tags">
+          <span class="tech-tag">RAG</span><span class="tech-tag">LangChain</span>
+          <span class="tech-tag">Vector DB</span><span class="tech-tag">LLMs</span><span class="tech-tag">Python</span>
+        </div>
+
+        <div class="post-nav">
+          <div class="post-nav-item">
+            <div class="nav-dir">← Previous</div>
+            <a href="ai-agents-replacing-workflows.html" class="nav-title">How AI Agents Are Replacing Entire Workflows in 2026</a>
+          </div>
+          <div class="post-nav-item next">
+            <div class="nav-dir">Next →</div>
+            <a href="nextjs-15-app-router.html" class="nav-title">Next.js 15 App Router: What Changed and Why It Matters</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h4>Table of Contents</h4>
+          <nav class="toc-list">
+            <a href="#why-rag-fails">Why RAG Fails in Production</a>
+            <a href="#chunking">Chunking Strategy</a>
+            <a href="#vector-store">Choosing Your Vector Store</a>
+            <a href="#evaluation">Evaluating RAG Quality</a>
+            <a href="#checklist">Production Checklist</a>
+          </nav>
+        </div>
+        <div class="sidebar-card">
+          <h4>Related Articles</h4>
+          <div class="related-post"><span class="rp-icon">🤖</span><div><a href="ai-agents-replacing-workflows.html">How AI Agents Are Replacing Entire Workflows</a><span>Mar 15, 2026</span></div></div>
+          <div class="related-post"><span class="rp-icon">🤖</span><div><a href="fine-tuning-vs-prompt-engineering.html">Fine-Tuning vs Prompt Engineering</a><span>Jan 30, 2026</span></div></div>
+        </div>
+        <div class="sidebar-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.75rem;">🧠</div>
+          <h4>Need AI Help?</h4>
+          <p style="font-size:0.85rem; margin:0.5rem 0 1rem;">We build production RAG systems and AI pipelines for businesses.</p>
+          <a href="../contact.html" class="btn btn-primary" style="width:100%; justify-content:center; font-size:0.9rem;">Get in Touch →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

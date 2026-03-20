@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Write a Software RFP That Gets You Great Proposals – NexaSoft Blog</title>
+  <meta name="description" content="Most RFPs are vague and attract generic responses. Here's the exact structure we recommend to clients that consistently results in detailed, competitive proposals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="post-hero">
+  <div class="container">
+    <div class="post-meta">
+      <span class="badge">Business</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">February 7, 2026</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">5 min read</span>
+    </div>
+    <h1>How to Write a Software RFP That Gets You <span class="gradient-text">Great Proposals</span></h1>
+    <p class="post-excerpt">Most RFPs are vague and attract generic responses. Here's the exact structure we recommend to clients that consistently results in detailed, competitive proposals.</p>
+    <div class="post-author">
+      <div class="author-avatar">RP</div>
+      <div><div class="author-name">Rajat Pathak</div><div class="author-role">CEO & Co-Founder, NexaSoft</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="post-layout">
+      <article class="post-content">
+
+        <p>We receive dozens of RFPs (Request for Proposals) every month. About 80% of them are so vague that we can't give an accurate quote — and the client ends up with wildly different numbers from different vendors, making comparison impossible.</p>
+        <p>Here's the exact structure that gets you useful, comparable proposals every time.</p>
+
+        <h2>Why Most RFPs Fail</h2>
+        <p>The typical bad RFP says something like: <em>"We need a website. Please quote."</em> This forces vendors to make assumptions, and every vendor makes different ones. You end up comparing a ₹30,000 quote against a ₹3,00,000 quote — and they're for completely different scopes.</p>
+        <p>A good RFP removes ambiguity. It tells vendors exactly what you need so they can price accurately and you can compare apples to apples.</p>
+
+        <h2>The 8-Section RFP Structure</h2>
+
+        <h3>1. Company Overview (1 paragraph)</h3>
+        <p>Who you are, what you do, your industry, and your approximate size. Vendors need context to understand your business domain and tailor their approach.</p>
+
+        <h3>2. Project Summary</h3>
+        <p>A clear 2–3 sentence description of what you want built. Be specific about the type of product: website, web app, mobile app, API, etc.</p>
+        <div style="background:var(--bg-card2); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin:1rem 0;">
+          <p style="margin:0;"><strong style="color:var(--accent3);">✅ Good:</strong> "We need a B2B SaaS web application where HR managers can post jobs, review applications, and schedule interviews. It needs a candidate-facing portal and an admin dashboard."</p>
+        </div>
+        <div style="background:var(--bg-card2); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin:1rem 0;">
+          <p style="margin:0;"><strong style="color:#ff4d6d;">❌ Bad:</strong> "We need an HR platform."</p>
+        </div>
+
+        <h3>3. Goals & Success Metrics</h3>
+        <p>What does success look like? Examples:</p>
+        <ul>
+          <li>Reduce time-to-hire from 45 days to 20 days</li>
+          <li>Handle 500 concurrent users without performance degradation</li>
+          <li>Achieve a 4.5+ App Store rating within 6 months</li>
+        </ul>
+        <p>This helps vendors understand the quality bar and propose the right architecture.</p>
+
+        <h3>4. Functional Requirements</h3>
+        <p>List every feature you need. Use a simple table format:</p>
+        <div style="overflow-x:auto; margin:1rem 0;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+            <thead><tr style="border-bottom:1px solid var(--border);">
+              <th style="padding:0.75rem; text-align:left; color:var(--text);">Feature</th>
+              <th style="padding:0.75rem; text-align:left; color:var(--text);">Priority</th>
+              <th style="padding:0.75rem; text-align:left; color:var(--text);">Notes</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem; color:var(--text-muted);">User registration / login</td><td style="padding:0.75rem; color:var(--accent3);">Must have</td><td style="padding:0.75rem; color:var(--text-muted);">Email + Google OAuth</td></tr>
+              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem; color:var(--text-muted);">Job posting management</td><td style="padding:0.75rem; color:var(--accent3);">Must have</td><td style="padding:0.75rem; color:var(--text-muted);">CRUD + draft/publish</td></tr>
+              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.75rem; color:var(--text-muted);">Email notifications</td><td style="padding:0.75rem; color:var(--accent);">Should have</td><td style="padding:0.75rem; color:var(--text-muted);">On application received</td></tr>
+              <tr><td style="padding:0.75rem; color:var(--text-muted);">AI resume screening</td><td style="padding:0.75rem; color:var(--text-muted);">Nice to have</td><td style="padding:0.75rem; color:var(--text-muted);">Phase 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5. Technical Requirements & Constraints</h3>
+        <p>Mention any existing systems, preferred tech stack, hosting requirements, or compliance needs:</p>
+        <ul>
+          <li>Must integrate with our existing Salesforce CRM</li>
+          <li>Data must be stored in India (DPDP compliance)</li>
+          <li>Prefer React frontend — our internal team knows it</li>
+          <li>Must support 10,000 registered users at launch</li>
+        </ul>
+
+        <h3>6. Design Requirements</h3>
+        <p>Do you have brand guidelines? Existing designs? Reference sites you like? Mention them. If you need UX research and design from scratch, say so explicitly — it adds significant cost.</p>
+
+        <h3>7. Timeline & Budget</h3>
+        <p>This is the section most clients skip — and it's the most important one. <strong>Always include a budget range.</strong></p>
+        <p>Vendors use your budget to scope the project appropriately. Without it, they either over-engineer (too expensive) or under-scope (misses your needs). A range like "₹5L–₹10L" is perfectly fine.</p>
+        <p>Also include your target launch date and any hard deadlines (e.g., "must launch before Diwali season").</p>
+
+        <h3>8. Evaluation Criteria</h3>
+        <p>Tell vendors how you'll choose. Example:</p>
+        <ul>
+          <li>Technical approach & architecture (30%)</li>
+          <li>Relevant portfolio / case studies (25%)</li>
+          <li>Price (25%)</li>
+          <li>Team experience (20%)</li>
+        </ul>
+
+        <h2>What to Ask Vendors to Include in Their Response</h2>
+        <ul>
+          <li>Proposed tech stack with justification</li>
+          <li>Project timeline with milestones</li>
+          <li>Team composition (who will actually work on it)</li>
+          <li>2–3 relevant case studies</li>
+          <li>Itemised pricing breakdown</li>
+          <li>Post-launch support terms</li>
+          <li>How they handle scope changes</li>
+        </ul>
+
+        <div class="callout">
+          <p>💡 <strong>Pro tip:</strong> Send your RFP to 3–5 vendors. More than that and you'll spend more time evaluating than the project is worth. Fewer than 3 and you won't have enough comparison points.</p>
+        </div>
+
+        <h2>Red Flags in Vendor Responses</h2>
+        <ul>
+          <li>No questions asked — means they didn't read it carefully</li>
+          <li>Quote delivered in under 2 hours — means it's a template, not a real estimate</li>
+          <li>No mention of your specific requirements — generic copy-paste proposal</li>
+          <li>Vague timeline like "4–6 months" with no milestones</li>
+          <li>No post-launch support mentioned</li>
+        </ul>
+
+        <div class="post-tags">
+          <span class="tech-tag">Business</span><span class="tech-tag">RFP</span>
+          <span class="tech-tag">Project Management</span><span class="tech-tag">Procurement</span>
+        </div>
+
+        <div class="post-nav">
+          <div class="post-nav-item">
+            <div class="nav-dir">← Previous</div>
+            <a href="owasp-top-10.html" class="nav-title">OWASP Top 10 2025: What Every Developer Must Know</a>
+          </div>
+          <div class="post-nav-item next">
+            <div class="nav-dir">Next →</div>
+            <a href="fine-tuning-vs-prompt-engineering.html" class="nav-title">Fine-Tuning vs Prompt Engineering: When to Use Each</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h4>Table of Contents</h4>
+          <nav class="toc-list">
+            <a href="#why-fail">Why Most RFPs Fail</a>
+            <a href="#structure">The 8-Section Structure</a>
+            <a href="#vendor-response">What to Ask Vendors</a>
+            <a href="#red-flags">Red Flags to Watch</a>
+          </nav>
+        </div>
+        <div class="sidebar-card">
+          <h4>Related Articles</h4>
+          <div class="related-post"><span class="rp-icon">📱</span><div><a href="flutter-vs-react-native.html">Flutter vs React Native 2026</a><span>Feb 20, 2026</span></div></div>
+          <div class="related-post"><span class="rp-icon">🤖</span><div><a href="fine-tuning-vs-prompt-engineering.html">Fine-Tuning vs Prompt Engineering</a><span>Jan 30, 2026</span></div></div>
+        </div>
+        <div class="sidebar-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.75rem;">💬</div>
+          <h4>Starting a Project?</h4>
+          <p style="font-size:0.85rem; margin:0.5rem 0 1rem;">We respond to every enquiry within 24 hours with a detailed proposal.</p>
+          <a href="../contact.html" class="btn btn-primary" style="width:100%; justify-content:center; font-size:0.9rem;">Get a Quote →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Web Vitals in 2026: The Complete Optimization Checklist – NexaSoft Blog</title>
+  <meta name="description" content="Google's ranking signals keep evolving. Updated checklist covering LCP, INP, and CLS with specific fixes for React and Next.js applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="post-hero">
+  <div class="container">
+    <div class="post-meta">
+      <span class="badge">Web Dev</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">January 15, 2026</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">5 min read</span>
+    </div>
+    <h1>Core Web Vitals in 2026: The Complete Optimization Checklist</h1>
+    <p class="post-excerpt">Google's ranking signals keep evolving. Here's our updated checklist covering LCP, INP, and CLS — with specific fixes for React and Next.js applications.</p>
+    <div class="post-author">
+      <div class="author-avatar">NS</div>
+      <div><div class="author-name">NexaSoft Team</div><div class="author-role">Web Performance Engineers</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="post-layout">
+      <article class="post-content">
+        <p>Core Web Vitals are Google's user-experience metrics that directly influence search rankings. In 2026, the three metrics that matter are LCP, INP, and CLS. Here's what each means and how to fix them.</p>
+
+        <h2>LCP — Largest Contentful Paint (target: &lt; 2.5s)</h2>
+        <p>LCP measures how long it takes for the largest visible element (usually a hero image or heading) to render. The most common culprits:</p>
+        <ul>
+          <li><strong>Unoptimized images</strong> — use <code>next/image</code> or native <code>loading="lazy"</code> with explicit width/height</li>
+          <li><strong>Render-blocking resources</strong> — defer non-critical JS, inline critical CSS</li>
+          <li><strong>Slow server response</strong> — aim for TTFB under 600ms; use CDN edge caching</li>
+        </ul>
+        <pre>// Next.js — always set priority on above-the-fold images
+&lt;Image
+  src="/hero.webp"
+  alt="Hero"
+  width={1200}
+  height={600}
+  priority          // preloads the image
+  sizes="100vw"
+/&gt;</pre>
+        <div class="callout">
+          <p>💡 Convert all images to <strong>WebP or AVIF</strong>. AVIF is 50% smaller than WebP at the same quality. Next.js handles this automatically via <code>next/image</code>.</p>
+        </div>
+
+        <h2>INP — Interaction to Next Paint (target: &lt; 200ms)</h2>
+        <p>INP replaced FID in 2024 and measures the delay between any user interaction (click, tap, keypress) and the next visual update. It's harder to fix than FID because it covers all interactions, not just the first.</p>
+        <p>Common fixes:</p>
+        <ul>
+          <li>Break up long tasks with <code>scheduler.yield()</code> or <code>setTimeout(0)</code></li>
+          <li>Move heavy computation off the main thread using Web Workers</li>
+          <li>Avoid layout thrashing — batch DOM reads and writes separately</li>
+          <li>In React, use <code>useTransition</code> to mark non-urgent state updates</li>
+        </ul>
+        <pre>// React — defer non-urgent updates to keep UI responsive
+const [isPending, startTransition] = useTransition();
+
+function handleSearch(query) {
+  startTransition(() => {
+    setResults(filterData(query)); // heavy operation, won't block input
+  });
+}</pre>
+
+        <h2>CLS — Cumulative Layout Shift (target: &lt; 0.1)</h2>
+        <p>CLS measures unexpected layout shifts — elements jumping around as the page loads. The fix is almost always the same: reserve space for dynamic content before it loads.</p>
+        <ul>
+          <li>Always set <code>width</code> and <code>height</code> on images and videos</li>
+          <li>Reserve space for ads and embeds with a fixed-size container</li>
+          <li>Avoid inserting content above existing content after load</li>
+          <li>Use <code>font-display: optional</code> or preload fonts to prevent FOUT</li>
+        </ul>
+        <pre>/* Reserve space for dynamic content */
+.ad-container {
+  min-height: 250px;  /* matches the ad unit size */
+  width: 100%;
+}</pre>
+
+        <h2>Measuring Your Scores</h2>
+        <p>Use these tools to get accurate field data (not just lab data):</p>
+        <ul>
+          <li><strong>PageSpeed Insights</strong> — shows real-user CrUX data for your URL</li>
+          <li><strong>Chrome DevTools → Performance panel</strong> — profile INP interactions locally</li>
+          <li><strong>web-vitals JS library</strong> — instrument your own analytics</li>
+        </ul>
+        <pre>import { onLCP, onINP, onCLS } from 'web-vitals';
+
+onLCP(console.log);
+onINP(console.log);
+onCLS(console.log);</pre>
+
+        <h2>Quick Wins Checklist</h2>
+        <ul>
+          <li>✅ Hero image uses WebP/AVIF with <code>priority</code> preload</li>
+          <li>✅ All images have explicit width + height</li>
+          <li>✅ Critical CSS is inlined, rest is deferred</li>
+          <li>✅ Third-party scripts load with <code>async</code> or <code>defer</code></li>
+          <li>✅ Fonts preloaded with <code>font-display: swap</code></li>
+          <li>✅ No layout shifts from ads, embeds, or dynamic content</li>
+          <li>✅ Heavy React state updates wrapped in <code>useTransition</code></li>
+        </ul>
+
+        <div class="post-tags">
+          <span class="tech-tag">Web Performance</span><span class="tech-tag">Next.js</span>
+          <span class="tech-tag">React</span><span class="tech-tag">SEO</span>
+        </div>
+
+        <div class="post-nav">
+          <div class="post-nav-item">
+            <div class="nav-dir">← Previous</div>
+            <a href="terraform-starter-guide.html" class="nav-title">Infrastructure as Code with Terraform</a>
+          </div>
+          <div class="post-nav-item next">
+            <div class="nav-dir">Next →</div>
+            <a href="nextjs-15-app-router.html" class="nav-title">Next.js 15 App Router: What Changed and Why It Matters</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h4>Table of Contents</h4>
+          <nav class="toc-list">
+            <a href="#lcp">LCP — Largest Contentful Paint</a>
+            <a href="#inp">INP — Interaction to Next Paint</a>
+            <a href="#cls">CLS — Cumulative Layout Shift</a>
+            <a href="#measuring">Measuring Your Scores</a>
+            <a href="#checklist">Quick Wins Checklist</a>
+          </nav>
+        </div>
+        <div class="sidebar-card">
+          <h4>Related Articles</h4>
+          <div class="related-post"><span class="rp-icon">⚛️</span><div><a href="nextjs-15-app-router.html">Next.js 15 App Router</a><span>Mar 5, 2026</span></div></div>
+          <div class="related-post"><span class="rp-icon">🔐</span><div><a href="owasp-top-10.html">OWASP Top 10 2025</a><span>Feb 14, 2026</span></div></div>
+        </div>
+        <div class="sidebar-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.75rem;">⚡</div>
+          <h4>Performance Audit</h4>
+          <p style="font-size:0.85rem; margin:0.5rem 0 1rem;">We offer free Core Web Vitals audits for your website.</p>
+          <a href="../contact.html" class="btn btn-primary" style="width:100%; justify-content:center; font-size:0.9rem;">Get Free Audit →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

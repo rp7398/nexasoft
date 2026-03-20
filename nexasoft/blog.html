@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog – NexaSoft Solutions</title>
+  <meta name="description" content="Insights, tutorials, and industry news from the NexaSoft team on web development, AI, cloud, and digital transformation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">Our Blog</p>
+    <h1>Insights, Tutorials & <span class="gradient-text">Tech Trends</span></h1>
+    <p>Stay ahead with expert articles on web development, AI, cloud architecture, and digital transformation from the NexaSoft team.</p>
+  </div>
+</section>
+
+<!-- FEATURED POST -->
+<section class="section" style="padding-bottom: 0;">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Featured</p>
+      <h2>Editor's <span class="gradient-text">Pick</span></h2>
+    </div>
+    <div class="highlight-box" style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;">
+      <div class="blog-thumb b1" style="height:280px; border-radius:12px; font-size:4rem;">🤖</div>
+      <div>
+        <div class="blog-meta"><span class="blog-tag">AI & Automation</span><span>March 15, 2026</span><span>8 min read</span></div>
+        <h2 style="font-size:1.6rem; line-height:1.3; margin-bottom:1rem;">How AI Agents Are Replacing Entire Workflows in 2026</h2>
+        <p>From autonomous code review to self-healing infrastructure, AI agents are no longer a future concept — they're reshaping how engineering teams operate today. We break down the real-world use cases and what it means for your business.</p>
+        <a href="blog/ai-agents-replacing-workflows.html" class="btn btn-primary" style="margin-top:1.5rem;">Read Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="portfolio-filter">
+      <button class="filter-btn active" data-filter="all">All Posts</button>
+      <button class="filter-btn" data-filter="web">Web Dev</button>
+      <button class="filter-btn" data-filter="ai">AI & ML</button>
+      <button class="filter-btn" data-filter="cloud">Cloud</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+    </div>
+
+    <div class="blog-grid" id="blogGrid">
+
+      <div class="blog-card animate" data-category="ai">
+        <div class="blog-thumb b2">🧠</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">AI & ML</span><span>Mar 10, 2026</span><span>6 min</span></div>
+          <h3>Building Production-Ready RAG Pipelines with LangChain</h3>
+          <p>A practical guide to building retrieval-augmented generation systems that actually work in production — covering chunking strategies, vector stores, and evaluation.</p>
+          <a href="blog/rag-pipelines-langchain.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate animate-delay-1" data-category="web">
+        <div class="blog-thumb b1">⚛️</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Web Dev</span><span>Mar 5, 2026</span><span>5 min</span></div>
+          <h3>Next.js 15 App Router: What Changed and Why It Matters</h3>
+          <p>A deep dive into the latest Next.js release — partial prerendering, improved caching defaults, and the new async request APIs that change how you think about data fetching.</p>
+          <a href="blog/nextjs-15-app-router.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate animate-delay-2" data-category="cloud">
+        <div class="blog-thumb b3">☁️</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Cloud</span><span>Feb 28, 2026</span><span>7 min</span></div>
+          <h3>Kubernetes Cost Optimization: Cut Your Cloud Bill by 40%</h3>
+          <p>Real strategies we used to reduce a client's AWS bill from $45K to $27K per month — covering right-sizing, spot instances, and cluster autoscaling best practices.</p>
+          <a href="blog/kubernetes-cost-optimization.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate" data-category="mobile">
+        <div class="blog-thumb b2">📱</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Mobile</span><span>Feb 20, 2026</span><span>4 min</span></div>
+          <h3>Flutter vs React Native in 2026: The Honest Comparison</h3>
+          <p>After building 30+ apps in both frameworks, here's our unfiltered take on performance, developer experience, ecosystem maturity, and when to choose each.</p>
+          <a href="blog/flutter-vs-react-native.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate animate-delay-1" data-category="web">
+        <div class="blog-thumb b1">🔐</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Security</span><span>Feb 14, 2026</span><span>6 min</span></div>
+          <h3>OWASP Top 10 2025: What Every Developer Must Know</h3>
+          <p>The updated OWASP list brings new threats to the forefront. We walk through each vulnerability with real code examples and how to fix them in your stack.</p>
+          <a href="blog/owasp-top-10.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate animate-delay-2" data-category="business">
+        <div class="blog-thumb b3">📈</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Business</span><span>Feb 7, 2026</span><span>5 min</span></div>
+          <h3>How to Write a Software RFP That Gets You Great Proposals</h3>
+          <p>Most RFPs are vague and attract generic responses. Here's the exact structure we recommend to clients that consistently results in detailed, competitive proposals.</p>
+          <a href="blog/software-rfp-guide.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate" data-category="ai">
+        <div class="blog-thumb b2">🤖</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">AI & ML</span><span>Jan 30, 2026</span><span>8 min</span></div>
+          <h3>Fine-Tuning vs Prompt Engineering: When to Use Each</h3>
+          <p>Not every AI use case needs fine-tuning. We break down the cost-benefit tradeoffs and share a decision framework for choosing the right approach for your project.</p>
+          <a href="blog/fine-tuning-vs-prompt-engineering.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate animate-delay-1" data-category="cloud">
+        <div class="blog-thumb b3">🏗️</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Cloud</span><span>Jan 22, 2026</span><span>6 min</span></div>
+          <h3>Infrastructure as Code with Terraform: A Practical Starter Guide</h3>
+          <p>Stop clicking through cloud consoles. This guide walks you through setting up reproducible, version-controlled infrastructure with Terraform from day one.</p>
+          <a href="blog/terraform-starter-guide.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card animate animate-delay-2" data-category="web">
+        <div class="blog-thumb b1">⚡</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Web Dev</span><span>Jan 15, 2026</span><span>5 min</span></div>
+          <h3>Core Web Vitals in 2026: The Complete Optimization Checklist</h3>
+          <p>Google's ranking signals keep evolving. Here's our updated checklist covering LCP, INP, and CLS — with specific fixes for React and Next.js applications.</p>
+          <a href="blog/core-web-vitals-2026.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <button class="btn btn-outline" id="loadMoreBtn">Load More Articles</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" style="background: linear-gradient(180deg, transparent, rgba(123,47,247,0.06), transparent);">
+  <div class="container">
+    <div class="highlight-box" style="text-align:center; max-width:600px; margin:0 auto;">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">📬</div>
+      <p class="section-label">Newsletter</p>
+      <h2>Stay in the <span class="gradient-text">Loop</span></h2>
+      <p style="margin-top:0.75rem;">Get our best articles, tutorials, and tech insights delivered to your inbox every two weeks. No spam, unsubscribe anytime.</p>
+      <form style="display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap; justify-content:center;" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="your@email.com" required
+          style="flex:1; min-width:220px; background:var(--bg-dark); border:1px solid var(--border); border-radius:50px; padding:0.85rem 1.5rem; color:var(--text); font-size:0.95rem; outline:none;" />
+        <button type="submit" class="btn btn-primary">Subscribe →</button>
+      </form>
+      <p style="font-size:0.8rem; margin-top:1rem; color:var(--text-muted);">Join 5,000+ developers and tech leaders already subscribed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Browse by Topic</p>
+      <h2>Explore <span class="gradient-text">Categories</span></h2>
+    </div>
+    <div class="grid-4">
+      <div class="card animate" style="text-align:center; cursor:pointer;" onclick="filterBlog('web')">
+        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🌐</div>
+        <h3>Web Development</h3>
+        <p>React, Next.js, APIs, performance, and modern frontend patterns.</p>
+        <span class="badge" style="margin-top:1rem;">12 articles</span>
+      </div>
+      <div class="card animate animate-delay-1" style="text-align:center; cursor:pointer;" onclick="filterBlog('ai')">
+        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🤖</div>
+        <h3>AI & Machine Learning</h3>
+        <p>LLMs, RAG, fine-tuning, automation, and practical AI implementation.</p>
+        <span class="badge" style="margin-top:1rem;">9 articles</span>
+      </div>
+      <div class="card animate animate-delay-2" style="text-align:center; cursor:pointer;" onclick="filterBlog('cloud')">
+        <div style="font-size:2.5rem; margin-bottom:0.75rem;">☁️</div>
+        <h3>Cloud & DevOps</h3>
+        <p>AWS, Kubernetes, Terraform, CI/CD, and infrastructure best practices.</p>
+        <span class="badge" style="margin-top:1rem;">8 articles</span>
+      </div>
+      <div class="card animate animate-delay-3" style="text-align:center; cursor:pointer;" onclick="filterBlog('mobile')">
+        <div style="font-size:2.5rem; margin-bottom:0.75rem;">📱</div>
+        <h3>Mobile Development</h3>
+        <p>Flutter, React Native, iOS, Android, and cross-platform strategies.</p>
+        <span class="badge" style="margin-top:1rem;">6 articles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <p class="section-label">Work With Us</p>
+    <h2>Ready to Turn Ideas Into <span class="gradient-text">Reality?</span></h2>
+    <p>Our team is ready to help you build something great. Let's talk about your project.</p>
+    <div class="btn-group" style="justify-content:center;">
+      <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+      <a href="services.html" class="btn btn-outline">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Blog category filter
+  function filterBlog(category) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.display = (card.dataset.category === category) ? 'block' : 'none';
+    });
+    document.getElementById('blogGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Newsletter
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Subscribed ✓';
+    btn.style.background = 'linear-gradient(135deg, #00ff88, #00c6ff)';
+    setTimeout(() => { btn.textContent = 'Subscribe →'; btn.style.background = ''; }, 3000);
+    e.target.reset();
+  }
+
+  // Load more (visual only)
+  document.getElementById('loadMoreBtn')?.addEventListener('click', function() {
+    this.textContent = 'No more articles';
+    this.disabled = true;
+    this.style.opacity = '0.5';
+  });
+</script>
+</body>
+</html>

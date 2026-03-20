@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes Cost Optimization: Cut Your Cloud Bill by 40% – NexaSoft Blog</title>
+  <meta name="description" content="Real strategies we used to reduce a client's AWS bill from $45K to $27K per month — right-sizing, spot instances, and cluster autoscaling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="post-hero">
+  <div class="container">
+    <div class="post-meta">
+      <span class="badge">Cloud</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">February 28, 2026</span>
+      <span style="color:var(--text-muted); font-size:0.9rem;">7 min read</span>
+    </div>
+    <h1>Kubernetes Cost Optimization: Cut Your Cloud Bill by 40%</h1>
+    <p class="post-excerpt">Real strategies we used to reduce a client's AWS bill from $45K to $27K per month — covering right-sizing, spot instances, and cluster autoscaling best practices.</p>
+    <div class="post-author">
+      <div class="author-avatar">RY</div>
+      <div><div class="author-name">Ritik Yadav</div><div class="author-role">CTO & Lead Architect, NexaSoft</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="post-layout">
+      <article class="post-content">
+        <p>A SaaS client came to us spending $45,000/month on AWS with a Kubernetes cluster that was 60% idle most of the time. Three months later, their bill was $27,000 — same workload, better performance. Here's exactly what we did.</p>
+
+        <h2>Step 1: Audit Your Actual Resource Usage</h2>
+        <p>Most teams set resource requests and limits once and never revisit them. The result: pods requesting 4 CPUs that actually use 0.3 on average.</p>
+        <p>Use <strong>Goldilocks</strong> (from Fairwinds) to get VPA recommendations for every deployment:</p>
+        <pre>kubectl apply -f https://github.com/FairwindsOps/goldilocks/releases/latest/download/install.yaml
+kubectl label namespace production goldilocks.fairwinds.com/enabled=true</pre>
+        <p>After a week of data collection, Goldilocks will show you exactly what each pod actually needs. We found most services were over-provisioned by 3–5x.</p>
+
+        <h2>Step 2: Right-Size Your Node Groups</h2>
+        <p>After right-sizing pods, we could fit the same workload on fewer, smaller nodes. We moved from 20x <code>m5.2xlarge</code> nodes to 12x <code>m5.xlarge</code> nodes — same capacity, 40% fewer node-hours billed.</p>
+        <div class="callout">
+          <p>💡 <strong>Key insight:</strong> Fewer large nodes is often worse than more small nodes for Kubernetes. Smaller nodes give the scheduler more flexibility and reduce the blast radius of a node failure.</p>
+        </div>
+
+        <h2>Step 3: Spot Instances for Non-Critical Workloads</h2>
+        <p>We split the cluster into two node groups:</p>
+        <ul>
+          <li><strong>On-demand nodes</strong> — for stateful services, databases, and anything that can't tolerate interruption</li>
+          <li><strong>Spot nodes</strong> — for stateless web servers, workers, and batch jobs (60–70% cheaper)</li>
+        </ul>
+        <pre># Node affinity to prefer spot for stateless workloads
+affinity:
+  nodeAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 80
+      preference:
+        matchExpressions:
+        - key: eks.amazonaws.com/capacityType
+          operator: In
+          values: ["SPOT"]</pre>
+        <p>About 65% of the workload moved to spot nodes. Combined with right-sizing, this was the biggest cost lever.</p>
+
+        <h2>Step 4: Cluster Autoscaler + KEDA</h2>
+        <p>The cluster was running at full capacity 24/7 even though traffic dropped 80% overnight. We configured:</p>
+        <ul>
+          <li><strong>Cluster Autoscaler</strong> to scale node groups down during low-traffic periods</li>
+          <li><strong>KEDA</strong> (Kubernetes Event-Driven Autoscaling) to scale deployments based on queue depth and custom metrics, not just CPU</li>
+        </ul>
+        <p>The cluster now scales from 8 nodes at 3am to 18 nodes at peak — automatically.</p>
+
+        <h2>Step 5: Clean Up Zombie Resources</h2>
+        <p>We found $3,200/month in orphaned resources: unused load balancers, unattached EBS volumes, and old snapshots. Run a monthly audit with <strong>aws-nuke</strong> or <strong>Infracost</strong> to catch these.</p>
+
+        <h2>Results</h2>
+        <ul>
+          <li>Monthly bill: $45K → $27K (40% reduction)</li>
+          <li>P99 latency: improved by 15% (better bin-packing)</li>
+          <li>Deployment frequency: unchanged</li>
+          <li>Incident rate: unchanged</li>
+        </ul>
+
+        <div class="post-tags">
+          <span class="tech-tag">Kubernetes</span><span class="tech-tag">AWS</span>
+          <span class="tech-tag">DevOps</span><span class="tech-tag">Cost Optimization</span>
+        </div>
+
+        <div class="post-nav">
+          <div class="post-nav-item">
+            <div class="nav-dir">← Previous</div>
+            <a href="nextjs-15-app-router.html" class="nav-title">Next.js 15 App Router: What Changed and Why It Matters</a>
+          </div>
+          <div class="post-nav-item next">
+            <div class="nav-dir">Next →</div>
+            <a href="flutter-vs-react-native.html" class="nav-title">Flutter vs React Native in 2026: The Honest Comparison</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="post-sidebar">
+        <div class="sidebar-card">
+          <h4>Table of Contents</h4>
+          <nav class="toc-list">
+            <a href="#audit">Audit Resource Usage</a>
+            <a href="#right-size">Right-Size Node Groups</a>
+            <a href="#spot">Spot Instances</a>
+            <a href="#autoscaler">Cluster Autoscaler + KEDA</a>
+            <a href="#cleanup">Clean Up Zombie Resources</a>
+          </nav>
+        </div>
+        <div class="sidebar-card">
+          <h4>Related Articles</h4>
+          <div class="related-post"><span class="rp-icon">🏗️</span><div><a href="terraform-starter-guide.html">Infrastructure as Code with Terraform</a><span>Jan 22, 2026</span></div></div>
+          <div class="related-post"><span class="rp-icon">🤖</span><div><a href="ai-agents-replacing-workflows.html">How AI Agents Are Replacing Workflows</a><span>Mar 15, 2026</span></div></div>
+        </div>
+        <div class="sidebar-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:0.75rem;">☁️</div>
+          <h4>Cloud Cost Audit</h4>
+          <p style="font-size:0.85rem; margin:0.5rem 0 1rem;">We offer free cloud cost audits for teams spending $10K+/month.</p>
+          <a href="../contact.html" class="btn btn-primary" style="width:100%; justify-content:center; font-size:0.9rem;">Book Audit →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
